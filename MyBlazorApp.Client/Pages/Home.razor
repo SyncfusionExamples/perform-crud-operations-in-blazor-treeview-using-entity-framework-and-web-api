@@ -1,0 +1,92 @@
+@page "/"
+@rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false))
+@using Syncfusion.Blazor.Navigations
+@using Syncfusion.Blazor.Data
+@using MyBlazorApp.Data
+@inject HttpClient Http
+
+<div id="treeview">
+    <SfTreeView @ref="tree" TValue="OrganizationDetails">
+        <TreeViewFieldsSettings TValue="OrganizationDetails"
+                                Id="Id" Text="Name" ParentID="ParentId" HasChildren="HasTeam" Expanded="IsExpanded">
+            <SfDataManager Url="api/Organization" Adaptor="Adaptors.WebApiAdaptor" CrossDomain="true"></SfDataManager>
+        </TreeViewFieldsSettings>
+        <TreeViewEvents TValue="OrganizationDetails" NodeClicked="TreeViewNodeClicked"></TreeViewEvents>
+    </SfTreeView>
+</div>
+<SfContextMenu TValue="MenuItem" Target="#treeview">
+    <MenuItems>
+        <MenuItem Text="Edit"></MenuItem>
+        <MenuItem Text="Add"></MenuItem>
+        <MenuItem Text="Remove"></MenuItem>
+    </MenuItems>
+    <MenuEvents TValue="MenuItem" ItemSelected="MenuItemSelected"></MenuEvents>
+</SfContextMenu>
+
+@code {
+
+    SfTreeView<OrganizationDetails> tree;
+    string selectedId;
+    int index;
+
+    public void MenuItemSelected(MenuEventArgs<MenuItem> args)
+    {
+        switch (args.Item.Text)
+        {
+            case "Edit":
+                RenameNode();
+                break;
+            case "Add":
+                AddNode();
+                break;
+            case "Remove":
+                RemoveNode();
+                break;
+            default:
+                selectedId = null;
+                break;
+        }
+    }
+
+    void RemoveNode()
+    {
+        string[] removeNode = new string[] { this.selectedId };
+        this.tree.RemoveNodes(removeNode);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // To get the last item index from the db
+        int count = await Http.GetFromJsonAsync<int>("api/Organization/Index");
+        this.index = count + 1;
+    }
+
+    void AddNode()
+    {
+        List<OrganizationDetails> treeData = new List<OrganizationDetails>();
+        treeData.Add(new OrganizationDetails
+        {
+            Id = this.index,
+            Name = "New Entry",
+            ParentId = int.TryParse(this.selectedId, out int parentId) ? parentId : null
+        });
+        this.tree.AddNodes(treeData, this.selectedId);
+        this.index += 1;
+    }
+
+    async void RenameNode()
+    {
+        await tree.BeginEditAsync(this.selectedId);
+    }
+
+    public void TreeViewNodeClicked(NodeClickEventArgs args)
+    {
+        this.selectedId = null;
+        // Button 2 is the right mouse button (context menu click)
+        if (args.Event.OriginalEvent.Button == 2)
+        {
+            // To get the selected node id upon context menu click
+            this.selectedId = args.NodeData.Id;
+        }
+    }
+}
