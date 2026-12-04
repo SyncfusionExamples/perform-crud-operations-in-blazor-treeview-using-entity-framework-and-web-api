@@ -2,7 +2,7 @@
 
 ## Overview
 
-This sample demonstrates how to use the Syncfusion [Blazor TreeView](https://www.syncfusion.com/blazor-components/blazor-treeview) component in an ASP.NET CoreWebAssembly application with Entity Framework and Web API. The application binds hierarchical records from a database, exposes data operations through API endpoints, and allows users to manage nodes through TreeView CRUD interactions. The sample is useful for implementing editable organizational structures, navigation hierarchies, category trees, and other database-driven hierarchical interfaces.
+This sample demonstrates how to use the Syncfusion [Blazor TreeView](https://www.syncfusion.com/blazor-components/blazor-treeview) component in an Blazor Web App with the interactive WebAssembly render mode with Entity Framework and Web API. The application binds hierarchical records from a database, exposes data operations through API endpoints, and allows users to manage nodes through TreeView CRUD interactions. The sample is useful for implementing editable organizational structures, navigation hierarchies, category trees, and other database-driven hierarchical interfaces.
 
 ## Key Features
 
@@ -13,13 +13,13 @@ This sample demonstrates how to use the Syncfusion [Blazor TreeView](https://www
 - Adds a context menu to the TreeView to expose CRUD actions.
 - Supports creating child nodes with automatically incremented unique identifiers.
 - Demonstrates synchronization between TreeView operations and persistent database records.
-- Uses an ASP.NET Core hosted Blazor WebAssembly architecture with separated Client, Server, and Shared projects.
+- Uses the Blazor Web App project structure with a server project (`MyBlazorApp`), a client project (`MyBlazorApp.Client`) running in the interactive WebAssembly render mode, and a `Shared` project for the data model.
 - Uses database records stored in the Northwind sample database configuration referenced by the application.
 
 ## Prerequisites
 
 - Visual Studio 2022 or Visual Studio Code
-- .NET SDK compatible with the project's target framework
+- .NET 8 SDK or later
 
 ## How to Run the Project
 
@@ -33,11 +33,11 @@ This sample demonstrates how to use the Syncfusion [Blazor TreeView](https://www
 3. Restore all NuGet packages.
 4. Set the startup project to:
 
-   `Server`
+   `MyBlazorApp`
 
 5. Open the following configuration file:
 
-   `Server/appsettings.json`
+   `MyBlazorApp/appsettings.json`
 
 6. Update the connection string path to the Northwind database.
 7. Build the solution.
@@ -63,7 +63,7 @@ dotnet restore
 5. Run the server project.
 
 ```bash
-dotnet run --project Server
+dotnet run --project MyBlazorApp
 ```
 
 6. Open the application URL displayed in the terminal and verify TreeView CRUD functionality.
@@ -71,11 +71,19 @@ dotnet run --project Server
 ## Project Structure
 
 
-`Client/Pages/Index.razor` — hosts the Syncfusion TreeView implementation, context menu integration, and client-side CRUD interactions.
+`MyBlazorApp.Client/Pages/Home.razor` — runs in the interactive WebAssembly render mode and hosts the Syncfusion TreeView implementation, context menu integration, and client-side CRUD interactions.
 
-`Server/Controllers/*.cs` — exposes Entity Framework-backed CRUD endpoints consumed by the client application.
+`MyBlazorApp/Controllers/*.cs` — exposes Entity Framework-backed CRUD endpoints consumed by the client application.
 
-`Server/appsettings.json` — stores database connection configuration used by Entity Framework.
+`MyBlazorApp/Program.cs` — registers the services, Entity Framework context, and the interactive WebAssembly render mode.
+
+`MyBlazorApp/Components/App.razor` — root component that references the theme stylesheet and scripts.
+
+`MyBlazorApp/DataAccess/*.cs` — Entity Framework context and data-access layer.
+
+`Shared/Models/OrganizationDetails.cs` — data model shared by the server and client.
+
+`MyBlazorApp/appsettings.json` — stores database connection configuration used by Entity Framework.
 
 `Shared/App_Data/NORTHWND.MDF` — database file referenced by the sample configuration.
 
