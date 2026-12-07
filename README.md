@@ -19,7 +19,7 @@ This sample demonstrates how to use the Syncfusion [Blazor TreeView](https://www
 ## Prerequisites
 
 - Visual Studio 2022 or Visual Studio Code
-- .NET 8 SDK or later
+- .NET 10 SDK or later
 
 ## How to Run the Project
 
