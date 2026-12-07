@@ -2,7 +2,7 @@
 using MyBlazorApp.Data;
 using MyBlazorApp.DataAccess;
 
-namespace MyBlazorApp.Server.Controllers
+namespace MyBlazorApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
